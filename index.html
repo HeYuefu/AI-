@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电商运营工坊</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gray-50: #f5f5f7;
+            --gray-100: #e8e8ed;
+            --gray-200: #d1d1d6;
+            --gray-300: #98989f;
+            --gray-400: #6e6e76;
+            --gray-500: #48484f;
+            --gray-600: #1d1d1f;
+            --red: #ff3b30;
+            --green: #34c759;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--gray-50);
+            color: var(--gray-600);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: box-shadow 0.2s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 44px;
+        }
+
+        .navbar-brand {
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--gray-600);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-400);
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gray-600);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--gray-600);
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* 页面容器 */
+        .page-container {
+            margin-top: 44px;
+            min-height: calc(100vh - 44px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-content {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* 工作台页面 */
+        .welcome-section {
+            margin-bottom: 32px;
+        }
+
+        .welcome-greeting {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: var(--gray-400);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-xs);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .feature-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gray-600);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, rgba(52, 199, 89, 0.1) 0%, rgba(52, 199, 89, 0.05) 100%);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            border-left: 4px solid var(--green);
+        }
+
+        .tips-text {
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+
+        /* 智能生成页面 */
+        .generator-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 24px;
+        }
+
+        .left-panel {
+            position: sticky;
+            top: 60px;
+            height: fit-content;
+        }
+
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .add-product-btn {
+            width: 100%;
+            background: transparent;
+            border: 2px dashed var(--gray-200);
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            font-size: 14px;
+            color: var(--gray-400);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 16px;
+        }
+
+        .add-product-btn:hover {
+            border-color: var(--gray-400);
+            color: var(--gray-600);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            margin-bottom: 16px;
+        }
+
+        .product-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            background: var(--gray-50);
+            cursor: pointer;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            padding: 6px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--gray-400);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--gray-600);
+        }
+
+        .product-content {
+            padding: 20px;
+        }
+
+        .upload-box {
+            border: 2px dashed var(--gray-100);
+            border-radius: var(--radius-md);
+            padding: 32px 16px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .upload-box:hover, .upload-box.dragover {
+            border-color: var(--gray-300);
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .upload-box.has-image {
+            border-style: solid;
+            border-color: var(--gray-200);
+            padding: 12px;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: var(--gray-400);
+        }
+
+        .preview-img {
+            max-width: 100%;
+            max-height: 160px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+        }
+
+        .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--gray-400);
+        }
+
+        .price-input-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .price-input {
+            width: calc(100% - 40px);
+        }
+
+        .price-unit {
+            margin-left: 8px;
+            font-size: 14px;
+            color: var(--gray-400);
+        }
+
+        .tags-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag-item {
+            padding: 6px 14px;
+            background: var(--gray-50);
+            border-radius: 16px;
+            font-size: 13px;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tag-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .tag-item.selected {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        .batch-import-btn {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            color: var(--gray-500);
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .batch-import-btn:hover {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        /* 右栏设置区 */
+        .settings-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .setting-label {
+            font-size: 13px;
+            color: var(--gray-400);
+        }
+
+        .setting-select {
+            padding: 10px 14px;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .watermark-upload {
+            padding: 8px 14px;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--gray-500);
+            cursor: pointer;
+        }
+
+        .generate-btn {
+            background: var(--gray-600);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: var(--radius-lg);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .generate-btn:hover:not(:disabled) {
+            background: var(--gray-500);
+        }
+
+        .generate-btn:disabled {
+            background: var(--gray-200);
+            cursor: not-allowed;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 结果区 */
+        .result-tabs {
+            display: flex;
+            background: white;
+            padding: 6px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .result-tab {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--gray-400);
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .result-tab.active {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        .result-tab:hover:not(.active) {
+            background: var(--gray-50);
+            color: var(--gray-600);
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .canvas-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
+        }
+
+        .canvas-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .canvas-preview {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .canvas-actions {
+            padding: 12px;
+            display: flex;
+            justify-content: center;
+            background: var(--gray-50);
+        }
+
+        .canvas-download-btn {
+            background: white;
+            border: 1px solid var(--gray-200);
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .canvas-download-btn:hover {
+            border-color: var(--gray-400);
+            color: var(--gray-600);
+        }
+
+        /* 文案卡片 */
+        .copy-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .copy-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-xs);
+            position: relative;
+        }
+
+        .copy-type {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--gray-50);
+            padding: 4px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        .copy-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+        }
+
+        .copy-tagline {
+            font-size: 14px;
+            color: var(--gray-400);
+            padding: 12px;
+            background: var(--gray-50);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+        }
+
+        .copy-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 12px;
+        }
+
+        .copy-item {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 13px;
+            color: var(--gray-500);
+            border-bottom: 1px dashed var(--gray-100);
+        }
+
+        .copy-item:last-child {
+            border-bottom: none;
+        }
+
+        .copy-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--gray-400);
+            border-radius: 50%;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid var(--gray-200);
+            padding: 8px 20px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            border-color: var(--gray-400);
+            color: var(--gray-600);
+        }
+
+        .copy-btn.copied {
+            background: var(--green);
+            border-color: var(--green);
+            color: white;
+        }
+
+        /* 模板管理页面 */
+        .template-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .template-tab {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--gray-400);
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
+        }
+
+        .template-tab.active {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
+        }
+
+        .template-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .template-preview {
+            height: 160px;
+            background: var(--gray-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .template-name {
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .template-actions {
+            padding: 0 16px 16px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .template-action-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-500);
+        }
+
+        .template-action-btn.primary {
+            background: var(--gray-600);
+            border-color: var(--gray-600);
+            color: white;
+        }
+
+        .template-action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .template-action-btn.delete {
+            border-color: transparent;
+            color: var(--red);
+        }
+
+        .template-action-btn.delete:hover {
+            background: rgba(255, 59, 48, 0.08);
+        }
+
+        .add-template-btn {
+            margin-bottom: 24px;
+            padding: 16px;
+            border: 2px dashed var(--gray-200);
+            border-radius: var(--radius-lg);
+            background: white;
+            font-size: 14px;
+            color: var(--gray-400);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-template-btn:hover {
+            border-color: var(--gray-400);
+            color: var(--gray-600);
+        }
+
+        /* 文案模板 */
+        .sentence-list {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .sentence-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: background 0.2s ease;
+        }
+
+        .sentence-item:last-child {
+            border-bottom: none;
+        }
+
+        .sentence-item:hover {
+            background: var(--gray-50);
+        }
+
+        .sentence-text {
+            flex: 1;
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        .sentence-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sentence-action-btn {
+            padding: 6px;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--gray-400);
+            transition: all 0.2s ease;
+        }
+
+        .sentence-action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--gray-600);
+        }
+
+        .add-sentence-btn {
+            margin-bottom: 16px;
+            padding: 12px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            background: white;
+            font-size: 14px;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-sentence-btn:hover {
+            border-color: var(--gray-400);
+        }
+
+        .reset-templates-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            background: white;
+            font-size: 14px;
+            color: var(--red);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reset-templates-btn:hover {
+            background: rgba(255, 59, 48, 0.08);
+        }
+
+        /* 历史草稿页面 */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .history-action-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            background: white;
+            font-size: 13px;
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .history-action-btn.danger {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .history-action-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.2s ease;
+        }
+
+        .history-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .history-card.selected {
+            border: 2px solid var(--gray-400);
+        }
+
+        .history-thumb {
+            height: 120px;
+            background: var(--gray-50);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .history-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .history-info {
+            padding: 16px;
+        }
+
+        .history-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-meta {
+            font-size: 12px;
+            color: var(--gray-400);
+            margin-bottom: 12px;
+        }
+
+        .history-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .history-stat {
+            font-size: 12px;
+            color: var(--gray-400);
+        }
+
+        .history-stat span {
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .history-btn {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+            color: var(--gray-500);
+        }
+
+        .history-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .history-btn.delete {
+            border-color: transparent;
+            color: var(--red);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 24px;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.4;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+
+        .empty-desc {
+            font-size: 14px;
+            color: var(--gray-300);
+            margin-bottom: 16px;
+        }
+
+        .empty-btn {
+            padding: 12px 24px;
+            background: var(--gray-600);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .empty-btn:hover {
+            background: var(--gray-500);
+        }
+
+        /* 弹窗 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 24px;
+            width: 90%;
+            max-width: 500px;
+            animation: scaleUp 0.25s ease;
+        }
+
+        @keyframes scaleUp {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--gray-400);
+            padding: 4px;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-500);
+        }
+
+        .modal-btn.primary {
+            background: var(--gray-600);
+            border-color: var(--gray-600);
+            color: white;
+        }
+
+        .modal-btn:hover {
+            opacity: 0.9;
+        }
+
+        .modal-btn.danger {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .modal-textarea {
+            width: 100%;
+            height: 150px;
+            padding: 12px;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: monospace;
+            resize: vertical;
+        }
+
+        .modal-textarea:focus {
+            outline: none;
+            border-color: var(--gray-400);
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 1024px) {
+            .generator-container {
+                grid-template-columns: 1fr 1.5fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-content {
+                padding: 0 16px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: none;
+                position: absolute;
+                top: 44px;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: var(--shadow-md);
+            }
+
+            .mobile-menu.show {
+                display: block;
+            }
+
+            .mobile-menu .nav-link {
+                display: block;
+                padding: 12px 20px;
+                border-radius: 0;
+                border-bottom: 1px solid var(--gray-100);
+            }
+
+            .page-content {
+                padding: 20px 16px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .generator-container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                position: static;
+            }
+
+            .settings-row {
+                flex-direction: column;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-brand {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">电商运营工坊</div>
+            <div class="nav-links" id="nav-links">
+                <a href="#/" class="nav-link active" data-page="home">工作台</a>
+                <a href="#/generator" class="nav-link" data-page="generator">智能生成</a>
+                <a href="#/templates" class="nav-link" data-page="templates">模板管理</a>
+                <a href="#/history" class="nav-link" data-page="history">历史草稿</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#/" class="nav-link" data-page="home">工作台</a>
+            <a href="#/generator" class="nav-link" data-page="generator">智能生成</a>
+            <a href="#/templates" class="nav-link" data-page="templates">模板管理</a>
+            <a href="#/history" class="nav-link" data-page="history">历史草稿</a>
+        </div>
+    </nav>
+
+    <!-- 页面内容区 -->
+    <div class="page-container" id="page-container">
+        <!-- 工作台页面 -->
+        <div id="page-home" class="page-content" style="display: block;">
+            <div class="welcome-section">
+                <h1 class="welcome-greeting" id="welcome-greeting">早上好，运营同学，今天需要生成什么？</h1>
+                <p class="welcome-subtitle">智能生成工具助您快速完成商品素材制作</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" id="feature-quick-generate">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">快速生成</div>
+                    <div class="feature-desc">进入智能生成页，单款商品快速出图出文案</div>
+                </div>
+                <div class="feature-card" id="feature-batch-import">
+                    <div class="feature-icon">📦</div>
+                    <div class="feature-title">批量导入</div>
+                    <div class="feature-desc">批量粘贴商品信息，一次性生成多款素材</div>
+                </div>
+                <div class="feature-card" id="feature-history">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">历史草稿</div>
+                    <div class="feature-desc" id="history-count">0条草稿等待修改</div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-images">0</div>
+                    <div class="stat-label">今日生成主图</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-copies">0</div>
+                    <div class="stat-label">今日生成文案</div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <p class="tips-text">💡 Tips：在模板管理页保存你的常用风格，效率翻倍。</p>
+            </div>
+        </div>
+
+        <!-- 智能生成页面 -->
+        <div id="page-generator" class="page-content" style="display: none;">
+            <div class="generator-container">
+                <div class="left-panel">
+                    <h2 class="section-title">商品列表</h2>
+                    <button class="add-product-btn" id="add-product-btn">+ 添加商品</button>
+                    <div id="products-container"></div>
+                    <button class="batch-import-btn" id="batch-import-btn">批量导入商品</button>
+                </div>
+
+                <div class="right-panel">
+                    <div class="settings-row">
+                        <div class="setting-item">
+                            <label class="setting-label">语气偏好</label>
+                            <select class="setting-select" id="tone-select">
+                                <option value="functional">功能导向</option>
+                                <option value="emotional">情感场景</option>
+                                <option value="urgent">紧迫促销</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label class="setting-label">自定义水印Logo</label>
+                            <label class="watermark-upload">
+                                <input type="file" accept="image/png,image/jpeg" id="watermark-input" style="display: none;">
+                                <span>选择图片</span>
+                            </label>
+                        </div>
+                        <div class="setting-item" style="align-self: flex-end;">
+                            <button class="generate-btn" id="generate-btn">
+                                一键生成当前商品主图&文案
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-tabs">
+                        <div class="result-tab active" id="tab-images">主图草稿</div>
+                        <div class="result-tab" id="tab-copies">文案草稿</div>
+                    </div>
+
+                    <div id="result-images" style="display: block;">
+                        <div class="empty-state">
+                            <div class="empty-icon">🖼️</div>
+                            <div class="empty-title">暂无主图草稿</div>
+                            <div class="empty-desc">请添加商品并点击生成</div>
+                        </div>
+                    </div>
+
+                    <div id="result-copies" style="display: none;">
+                        <div class="empty-state">
+                            <div class="empty-icon">📝</div>
+                            <div class="empty-title">暂无文案草稿</div>
+                            <div class="empty-desc">请添加商品并点击生成</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模板管理页面 -->
+        <div id="page-templates" class="page-content" style="display: none;">
+            <div class="template-tabs">
+                <div class="template-tab active" id="template-tab-images">主图模板</div>
+                <div class="template-tab" id="template-tab-copies">文案模板</div>
+            </div>
+
+            <!-- 主图模板 -->
+            <div id="template-images" style="display: block;">
+                <button class="add-template-btn" id="add-image-template-btn">+ 新建模板</button>
+                <div class="template-grid" id="image-templates-grid"></div>
+            </div>
+
+            <!-- 文案模板 -->
+            <div id="template-copies" style="display: none;">
+                <button class="add-sentence-btn" id="add-sentence-btn">+ 添加文案句式</button>
+                <div class="sentence-list" id="sentence-list"></div>
+                <div style="margin-top: 16px;">
+                    <button class="reset-templates-btn" id="reset-sentences-btn">重置为默认</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 历史草稿页面 -->
+        <div id="page-history" class="page-content" style="display: none;">
+            <div class="history-header">
+                <h2 class="section-title">历史草稿</h2>
+                <div class="history-actions">
+                    <button class="history-action-btn" id="batch-delete-btn">批量删除</button>
+                    <button class="history-action-btn danger" id="clear-all-btn">清空全部</button>
+                </div>
+            </div>
+
+            <div class="history-grid" id="history-grid">
+                <div class="empty-state">
+                    <div class="empty-icon">📭</div>
+                    <div class="empty-title">暂无草稿</div>
+                    <div class="empty-desc">去生成第一个吧</div>
+                    <button class="empty-btn" id="go-generate-btn">立即生成</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗 -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modal-title">弹窗标题</div>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- 历史详情弹窗 -->
+    <div class="modal-overlay" id="history-detail-modal">
+        <div class="modal-content" style="max-width: 90vw; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <div class="modal-title">草稿详情</div>
+                <button class="modal-close" id="history-detail-close">×</button>
+            </div>
+            <div class="modal-body" id="history-detail-body"></div>
+            <div class="modal-footer">
+                <button class="modal-btn" onclick="closeHistoryDetailModal()">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 存储模块
+        const Storage = {
+            prefix: 'ew_',
+            
+            get(key) {
+                try {
+                    const value = localStorage.getItem(this.prefix + key);
+                    return value ? JSON.parse(value) : null;
+                } catch {
+                    return null;
+                }
+            },
+            
+            set(key, value) {
+                localStorage.setItem(this.prefix + key, JSON.stringify(value));
+            },
+            
+            remove(key) {
+                localStorage.removeItem(this.prefix + key);
+            },
+            
+            clear() {
+                const keys = Object.keys(localStorage).filter(k => k.startsWith(this.prefix));
+                keys.forEach(k => localStorage.removeItem(k));
+            }
+        };
+
+        // 路由模块
+        const Router = {
+            init() {
+                this.handleRoute();
+                window.addEventListener('hashchange', () => this.handleRoute());
+                
+                // 导航栏滚动效果
+                window.addEventListener('scroll', () => {
+                    const navbar = document.getElementById('navbar');
+                    navbar.classList.toggle('scrolled', window.scrollY > 10);
+                });
+
+                // 移动端菜单
+                document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                    document.getElementById('mobile-menu').classList.toggle('show');
+                });
+
+                // 移动端点击链接后关闭菜单
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        document.getElementById('mobile-menu').classList.remove('show');
+                    });
+                });
+            },
+            
+            handleRoute() {
+                const hash = window.location.hash || '#/';
+                const page = hash.replace('#', '');
+                
+                // 更新导航高亮
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                    }
+                });
+
+                // 显示对应页面
+                document.querySelectorAll('.page-content').forEach(pageEl => {
+                    pageEl.style.display = 'none';
+                });
+
+                switch(page) {
+                    case '/':
+                        document.getElementById('page-home').style.display = 'block';
+                        loadHomePage();
+                        break;
+                    case '/generator':
+                        document.getElementById('page-generator').style.display = 'block';
+                        loadGeneratorPage();
+                        break;
+                    case '/templates':
+                        document.getElementById('page-templates').style.display = 'block';
+                        loadTemplatesPage();
+                        break;
+                    case '/history':
+                        document.getElementById('page-history').style.display = 'block';
+                        loadHistoryPage();
+                        break;
+                }
+            }
+        };
+
+        // 商品数据模型
+        let products = [];
+        let watermarkImage = null;
+        let generatedCanvases = [];
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            Router.init();
+        });
+
+        // 加载工作台页面
+        function loadHomePage() {
+            updateGreeting();
+            updateStats();
+            updateHistoryCount();
+
+            // 绑定事件
+            document.getElementById('feature-quick-generate').addEventListener('click', () => {
+                window.location.hash = '/generator';
+            });
+
+            document.getElementById('feature-batch-import').addEventListener('click', () => {
+                showBatchImportModal();
+            });
+
+            document.getElementById('feature-history').addEventListener('click', () => {
+                window.location.hash = '/history';
+            });
+        }
+
+        // 更新问候语
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '早上好';
+            if (hour >= 12 && hour < 18) {
+                greeting = '下午好';
+            } else if (hour >= 18) {
+                greeting = '晚上好';
+            }
+            document.getElementById('welcome-greeting').textContent = `${greeting}，运营同学，今天需要生成什么？`;
+        }
+
+        // 更新统计
+        function updateStats() {
+            const today = new Date().toDateString();
+            const history = Storage.get('history') || [];
+            let imageCount = 0;
+            let copyCount = 0;
+
+            history.forEach(item => {
+                if (new Date(item.timestamp).toDateString() === today) {
+                    imageCount += item.images ? item.images.length : 0;
+                    copyCount += item.copies ? item.copies.length : 0;
+                }
+            });
+
+            document.getElementById('stat-images').textContent = imageCount;
+            document.getElementById('stat-copies').textContent = copyCount;
+        }
+
+        // 更新历史计数
+        function updateHistoryCount() {
+            const history = Storage.get('history') || [];
+            document.getElementById('history-count').textContent = `${history.length}条草稿等待修改`;
+        }
+
+        // 加载智能生成页面
+        function loadGeneratorPage() {
+            // 初始化商品列表
+            if (products.length === 0) {
+                addProduct();
+            }
+
+            // 绑定事件
+            document.getElementById('add-product-btn').addEventListener('click', addProduct);
+            document.getElementById('batch-import-btn').addEventListener('click', showBatchImportModal);
+            document.getElementById('generate-btn').addEventListener('click', generateAll);
+            document.getElementById('tab-images').addEventListener('click', () => switchResultTab('images'));
+            document.getElementById('tab-copies').addEventListener('click', () => switchResultTab('copies'));
+            document.getElementById('watermark-input').addEventListener('change', handleWatermarkUpload);
+        }
+
+        // 添加商品
+        function addProduct(data = {}) {
+            const id = Date.now();
+            const product = {
+                id,
+                image: null,
+                title: data.title || '',
+                sellingPoint: data.selling_point || '',
+                price: data.price || '',
+                originalPrice: data.original_price || '',
+                tags: data.tags || [],
+                brand: data.brand || '',
+                expanded: true
+            };
+            products.push(product);
+            renderProduct(product);
+        }
+
+        // 渲染商品卡片
+        function renderProduct(product) {
+            const container = document.getElementById('products-container');
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.id = product.id;
+
+            card.innerHTML = `
+                <div class="product-header" onclick="toggleProduct(${product.id})">
+                    <span class="product-title">商品 ${products.findIndex(p => p.id === product.id) + 1}</span>
+                    <div class="product-actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); deleteProduct(${product.id})">🗑️</button>
+                    </div>
+                </div>
+                <div class="product-content" style="${product.expanded ? 'display: block' : 'display: none'}">
+                    <div class="upload-box" id="upload-${product.id}" onclick="triggerUpload(${product.id})">
+                        ${product.image ? `<img src="${product.image}" class="preview-img" />` : `
+                            <div class="upload-icon">📷</div>
+                            <div class="upload-text">点击上传商品图片</div>
+                        `}
+                    </div>
+                    <input type="file" accept="image/jpeg,image/png,image/webp" id="file-${product.id}" style="display: none;">
+                    
+                    <div class="form-row">
+                        <label class="form-label">商品标题</label>
+                        <input type="text" class="form-input" id="title-${product.id}" value="${product.title}" placeholder="例如：春季新款透气跑鞋" maxlength="30">
+                    </div>
+                    
+                    <div class="form-row">
+                        <label class="form-label">核心卖点</label>
+                        <input type="text" class="form-input" id="sellpoint-${product.id}" value="${product.sellingPoint}" placeholder="例如：超轻·缓震·防滑" maxlength="20">
+                    </div>
+                    
+                    <div class="form-row">
+                        <label class="form-label">当前价格</label>
+                        <div class="price-input-wrapper">
+                            <input type="number" class="form-input price-input" id="price-${product.id}" value="${product.price}" placeholder="0" min="0" step="0.01">
+                            <span class="price-unit">元</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <label class="form-label">原价（可选）</label>
+                        <div class="price-input-wrapper">
+                            <input type="number" class="form-input price-input" id="original-${product.id}" value="${product.originalPrice}" placeholder="0" min="0" step="0.01">
+                            <span class="price-unit">元</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <label class="form-label">促销标签</label>
+                        <div class="tags-group" id="tags-${product.id}">
+                            ${['新品上市', '限时折扣', '爆款返场', '买二赠一', '满减'].map(tag => `
+                                <span class="tag-item ${product.tags.includes(tag) ? 'selected' : ''}" onclick="toggleTag(${product.id}, '${tag}')">${tag}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <label class="form-label">品牌名称（可选）</label>
+                        <input type="text" class="form-input" id="brand-${product.id}" value="${product.brand}" placeholder="例如：耐克">
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+        }
+
+        // 切换商品展开状态
+        function toggleProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                product.expanded = !product.expanded;
+                document.querySelector(`[data-id="${id}"] .product-content`).style.display = product.expanded ? 'block' : 'none';
+            }
+        }
+
+        // 删除商品
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            document.querySelector(`[data-id="${id}"]`).remove();
+            
+            // 更新序号
+            document.querySelectorAll('.product-card').forEach((card, index) => {
+                card.querySelector('.product-title').textContent = `商品 ${index + 1}`;
+            });
+        }
+
+        // 触发上传
+        function triggerUpload(id) {
+            document.getElementById(`file-${id}`).click();
+            document.getElementById(`file-${id}`).addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => {
+                        const product = products.find(p => p.id === id);
+                        if (product) {
+                            product.image = ev.target.result;
+                            document.getElementById(`upload-${id}`).innerHTML = `<img src="${ev.target.result}" class="preview-img" />`;
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // 切换标签
+        function toggleTag(id, tag) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                const index = product.tags.indexOf(tag);
+                if (index > -1) {
+                    product.tags.splice(index, 1);
+                } else {
+                    product.tags.push(tag);
+                }
+                document.querySelectorAll(`#tags-${id} .tag-item`).forEach(el => {
+                    el.classList.toggle('selected', product.tags.includes(el.textContent));
+                });
+            }
+        }
+
+        // 处理水印上传
+        function handleWatermarkUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    watermarkImage = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 显示批量导入弹窗
+        function showBatchImportModal() {
+            const modal = document.getElementById('modal');
+            document.getElementById('modal-title').textContent = '批量导入商品';
+            document.getElementById('modal-body').innerHTML = `
+                <textarea class="modal-textarea" id="batch-json-input" placeholder='[{"title":"商品1","selling_point":"卖点1","price":99},{"title":"商品2","selling_point":"卖点2","price":199}]'>
+                </textarea>
+                <p style="font-size: 12px; color: var(--gray-400); margin-top: 8px;">支持JSON数组格式，字段：title, selling_point, price, original_price, tags, brand</p>
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="modal-btn" onclick="closeModal()">取消</button>
+                <button class="modal-btn primary" onclick="importBatchProducts()">导入</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        // 导入批量商品
+        function importBatchProducts() {
+            const input = document.getElementById('batch-json-input').value;
+            try {
+                const data = JSON.parse(input);
+                if (Array.isArray(data)) {
+                    data.forEach(item => addProduct(item));
+                    closeModal();
+                    window.location.hash = '/generator';
+                }
+            } catch {
+                alert('JSON格式错误，请检查');
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        // 生成所有内容
+        async function generateAll() {
+            const btn = document.getElementById('generate-btn');
+            btn.innerHTML = '<span class="loading-spinner"></span>生成中...';
+            btn.disabled = true;
+
+            await delay(500);
+
+            // 获取当前展开的商品
+            const expandedProduct = products.find(p => p.expanded);
+            if (!expandedProduct) {
+                alert('请选择一个商品进行生成');
+                btn.innerHTML = '一键生成当前商品主图&文案';
+                btn.disabled = false;
+                return;
+            }
+
+            // 获取商品数据
+            const data = {
+                title: document.getElementById(`title-${expandedProduct.id}`).value || '[请填写标题]',
+                sellpoint: document.getElementById(`sellpoint-${expandedProduct.id}`).value || '[请填写卖点]',
+                currentPrice: document.getElementById(`price-${expandedProduct.id}`).value || '[请填写价格]',
+                originalPrice: document.getElementById(`original-${expandedProduct.id}`).value || '',
+                brand: document.getElementById(`brand-${expandedProduct.id}`).value || '',
+                tags: expandedProduct.tags,
+                image: expandedProduct.image
+            };
+
+            // 生成主图
+            generatedCanvases = [];
+            generateImages(data);
+
+            // 生成文案
+            const tone = document.getElementById('tone-select').value;
+            generateCopies(data, tone);
+
+            // 保存到历史
+            saveToHistory(data, tone);
+
+            btn.innerHTML = '一键生成当前商品主图&文案';
+            btn.disabled = false;
+        }
+
+        // 生成主图
+        function generateImages(data) {
+            const container = document.getElementById('result-images');
+            container.innerHTML = '<div class="canvas-grid" id="generated-canvases"></div>';
+            const grid = document.getElementById('generated-canvases');
+
+            const styles = ['styleA', 'styleB', 'styleC', 'styleD'];
+            styles.forEach((style, index) => {
+                const canvas = createCanvas(800, 800);
+                const ctx = canvas.getContext('2d');
+                drawStyle(ctx, style, data, index);
+                generatedCanvases.push(canvas);
+
+                const card = document.createElement('div');
+                card.className = 'canvas-card';
+                card.innerHTML = `
+                    <canvas class="canvas-preview" width="400" height="400"></canvas>
+                    <div class="canvas-actions">
+                        <button class="canvas-download-btn" onclick="downloadCanvas(${index})">下载</button>
+                    </div>
+                `;
+
+                const thumbnail = card.querySelector('.canvas-preview');
+                thumbnail.getContext('2d').drawImage(canvas, 0, 0, 400, 400);
+                grid.appendChild(card);
+            });
+        }
+
+        // 创建Canvas
+        function createCanvas(width, height) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            return canvas;
+        }
+
+        // 绘制风格
+        function drawStyle(ctx, style, data, variation) {
+            const width = ctx.canvas.width;
+            const height = ctx.canvas.height;
+            const hasPromotion = data.tags.length > 0;
+
+            // 白色背景
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // 绘制商品图
+            if (data.image) {
+                const img = new Image();
+                img.onload = () => {
+                    // 根据风格绘制
+                    switch(style) {
+                        case 'styleA': drawStyleA(ctx, img, data, width, height, hasPromotion); break;
+                        case 'styleB': drawStyleB(ctx, img, data, width, height, hasPromotion, variation); break;
+                        case 'styleC': drawStyleC(ctx, img, data, width, height, hasPromotion); break;
+                        case 'styleD': drawStyleD(ctx, img, data, width, height, hasPromotion); break;
+                    }
+                    // 添加水印
+                    addWatermark(ctx, width, height);
+                };
+                img.src = data.image;
+            } else {
+                // 占位图
+                ctx.fillStyle = '#f5f5f7';
+                ctx.fillRect(width * 0.2, height * 0.2, width * 0.6, height * 0.6);
+                ctx.fillStyle = '#98989f';
+                ctx.font = '24px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('请上传商品图', width / 2, height / 2);
+                addWatermark(ctx, width, height);
+            }
+        }
+
+        // 风格A
+        function drawStyleA(ctx, img, data, width, height, hasPromotion) {
+            // 商品图居中偏上
+            const x = width * 0.3;
+            const y = height * 0.15;
+            const w = width * 0.65;
+            const h = height * 0.55;
+            drawImageFit(ctx, img, x, y, w, h);
+
+            // 品牌条
+            if (data.brand) {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                roundRect(ctx, 25, 25, 220, 50, 10);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 20px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(data.brand, 135, 57);
+            }
+
+            // 价格圆标
+            const priceX = width - 125;
+            const priceY = height - 125;
+            ctx.fillStyle = hasPromotion ? '#ff3b30' : '#1d1d1f';
+            ctx.beginPath();
+            ctx.arc(priceX, priceY, 95, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center';
+            if (data.currentPrice.includes('[')) {
+                ctx.fillText('请填写', priceX, priceY - 15);
+                ctx.fillText('价格', priceX, priceY + 22);
+            } else {
+                ctx.fillText('¥', priceX - 35, priceY + 10);
+                ctx.font = 'bold 52px sans-serif';
+                ctx.fillText(data.currentPrice, priceX + 15, priceY + 14);
+            }
+
+            // 卖点文字
+            ctx.fillStyle = '#1d1d1f';
+            ctx.font = 'bold 24px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(data.sellpoint, width / 2, height - 35);
+        }
+
+        // 风格B
+        function drawStyleB(ctx, img, data, width, height, hasPromotion, variation) {
+            // 模糊背景
+            ctx.drawImage(img, 0, 0, width, height);
+            ctx.filter = 'blur(25px)';
+            ctx.drawImage(img, 0, 0, width, height);
+            ctx.filter = 'none';
+
+            // 圆形商品图
+            const centerX = width / 2;
+            const centerY = height / 2 - 50;
+            const radius = 290;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.clip();
+            drawImageFit(ctx, img, centerX - radius, centerY - radius, radius * 2, radius * 2);
+            ctx.restore();
+
+            // 促销标签
+            if (data.tags.length > 0) {
+                const tag = data.tags[variation % data.tags.length];
+                ctx.fillStyle = '#ff3b30';
+                roundRect(ctx, width / 2 - 110, height / 2 + 110, 220, 55, 28);
+                ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 26px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(tag, width / 2, height / 2 + 146);
+            }
+
+            // 价格
+            ctx.fillStyle = '#1d1d1f';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.textAlign = 'center';
+            if (data.currentPrice.includes('[')) {
+                ctx.fillText('请填写价格', width / 2, height / 2 + 200);
+            } else {
+                ctx.fillText('限时特惠', width / 2, height / 2 + 200);
+                ctx.font = 'bold 48px sans-serif';
+                ctx.fillStyle = hasPromotion ? '#ff3b30' : '#1d1d1f';
+                ctx.fillText('¥' + data.currentPrice, width / 2, height / 2 + 260);
+            }
+        }
+
+        // 风格C
+        function drawStyleC(ctx, img, data, width, height, hasPromotion) {
+            const colors = hasPromotion ? ['#fff5f5', '#ffebee', '#ffcdd2'] : ['#f0f7ff', '#e3f2fd', '#bbdefb'];
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, colors[0]);
+            gradient.addColorStop(0.5, colors[1]);
+            gradient.addColorStop(1, colors[2]);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+
+            // 商品图左侧
+            drawImageFit(ctx, img, width * 0.06, height * 0.08, width * 0.44, height * 0.82);
+
+            // 竖排标题
+            const rightX = width * 0.56;
+            ctx.save();
+            ctx.translate(rightX + 90, height / 2);
+            ctx.rotate(Math.PI / 2);
+            ctx.fillStyle = '#1d1d1f';
+            ctx.font = 'bold 36px sans-serif';
+            ctx.textAlign = 'center';
+            const titleLines = splitText(data.title, 4);
+            titleLines.forEach((line, i) => {
+                ctx.fillText(line, 0, (i - (titleLines.length - 1) / 2) * 55);
+            });
+            ctx.restore();
+
+            // 卖点和价格
+            ctx.fillStyle = '#48484f';
+            ctx.font = '26px sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(data.sellpoint, rightX + 35, height - 90);
+
+            const priceBg = ctx.createLinearGradient(rightX + 35, height - 155, rightX + 210, height - 100);
+            priceBg.addColorStop(0, hasPromotion ? '#ff3b30' : '#1d1d1f');
+            priceBg.addColorStop(1, hasPromotion ? '#cc0000' : '#000000');
+            ctx.fillStyle = priceBg;
+            roundRect(ctx, rightX + 35, height - 145, 175, 50, 10);
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 30px sans-serif';
+            ctx.textAlign = 'center';
+            if (data.currentPrice.includes('[')) {
+                ctx.fillText('请填价格', rightX + 122, height - 115);
+            } else {
+                ctx.fillText('¥' + data.currentPrice, rightX + 122, height - 115);
+            }
+        }
+
+        // 风格D
+        function drawStyleD(ctx, img, data, width, height, hasPromotion) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // 促销小红旗
+            if (data.tags.length > 0) {
+                drawFlag(ctx, 25, 25, 130, 55, data.tags[0], '#ff3b30');
+            }
+
+            // 商品图居中
+            drawImageFit(ctx, img, width * 0.12, height * 0.08, width * 0.76, height * 0.58);
+
+            // 文字信息
+            const baseY = height - 170;
+            ctx.fillStyle = '#1d1d1f';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(data.title, width / 2, baseY);
+
+            ctx.fillStyle = '#6e6e76';
+            ctx.font = '22px sans-serif';
+            ctx.fillText(data.sellpoint, width / 2, baseY + 50);
+
+            if (data.originalPrice && !data.originalPrice.includes('[')) {
+                ctx.fillStyle = '#98989f';
+                ctx.font = '19px sans-serif';
+                ctx.fillText('原价 ¥' + data.originalPrice, width / 2 - 70, baseY + 95);
+                ctx.strokeStyle = '#d1d1d6';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(width / 2 - 110, baseY + 90);
+                ctx.lineTo(width / 2 + 25, baseY + 90);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = hasPromotion ? '#ff3b30' : '#1d1d1f';
+            ctx.font = 'bold 40px sans-serif';
+            if (data.currentPrice.includes('[')) {
+                ctx.fillText('请填写价格', width / 2, baseY + 100);
+            } else {
+                ctx.fillText('¥' + data.currentPrice, width / 2 + (data.originalPrice ? 70 : 0), baseY + 100);
+            }
+        }
+
+        // 绘制图片适配
+        function drawImageFit(ctx, img, x, y, w, h) {
+            const imgRatio = img.width / img.height;
+            const destRatio = w / h;
+            let sx, sy, sw, sh;
+
+            if (imgRatio > destRatio) {
+                sw = img.height * destRatio;
+                sh = img.height;
+                sx = (img.width - sw) / 2;
+                sy = 0;
+            } else {
+                sw = img.width;
+                sh = img.width / destRatio;
+                sx = 0;
+                sy = (img.height - sh) / 2;
+            }
+
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+        }
+
+        // 圆角矩形
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // 绘制小旗子
+        function drawFlag(ctx, x, y, width, height, text, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + width, y + height / 2);
+            ctx.lineTo(x, y + height);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = '#6e6e76';
+            ctx.fillRect(x - 3, y - 5, 6, height + 12);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 17px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, x + width / 3, y + height / 2);
+        }
+
+        // 添加水印
+        function addWatermark(ctx, width, height) {
+            if (watermarkImage) {
+                const watermark = new Image();
+                watermark.onload = () => {
+                    const size = 60;
+                    const x = width - size - 20;
+                    const y = height - size - 20;
+                    ctx.globalAlpha = 0.6;
+                    ctx.drawImage(watermark, x, y, size, size);
+                    ctx.globalAlpha = 1;
+                };
+                watermark.src = watermarkImage;
+            }
+        }
+
+        // 分割文字
+        function splitText(text, maxChars) {
+            const lines = [];
+            let currentLine = '';
+            for (let i = 0; i < text.length; i++) {
+                currentLine += text[i];
+                if (currentLine.length >= maxChars || i === text.length - 1) {
+                    lines.push(currentLine);
+                    currentLine = '';
+                }
+            }
+            return lines;
+        }
+
+        // 下载Canvas
+        function downloadCanvas(index) {
+            const canvas = generatedCanvases[index];
+            if (!canvas) return;
+            const link = document.createElement('a');
+            link.download = `商品主图_${index + 1}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 切换结果Tab
+        function switchResultTab(tab) {
+            document.getElementById('tab-images').classList.toggle('active', tab === 'images');
+            document.getElementById('tab-copies').classList.toggle('active', tab === 'copies');
+            document.getElementById('result-images').style.display = tab === 'images' ? 'block' : 'none';
+            document.getElementById('result-copies').style.display = tab === 'copies' ? 'block' : 'none';
+        }
+
+        // 生成文案
+        function generateCopies(data, tone) {
+            const copies = [];
+            copies.push({ type: '功能导向', shortTitle: generateShortTitle(data, 'functional'), tagline: generateTagline(data, 'functional'), points: generatePoints(data, 'functional') });
+            copies.push({ type: '情感场景', shortTitle: generateShortTitle(data, 'emotional'), tagline: generateTagline(data, 'emotional'), points: generatePoints(data, 'emotional') });
+            if (tone === 'urgent') {
+                copies.push({ type: '紧迫促销', shortTitle: generateShortTitle(data, 'urgent'), tagline: generateTagline(data, 'urgent'), points: generatePoints(data, 'urgent') });
+            }
+
+            const container = document.getElementById('result-copies');
+            container.innerHTML = '<div class="copy-cards" id="generated-copies"></div>';
+            const cards = document.getElementById('generated-copies');
+
+            copies.forEach((copy, index) => {
+                const card = document.createElement('div');
+                card.className = 'copy-card';
+                card.innerHTML = `
+                    <span class="copy-type">${copy.type}</span>
+                    <h3 class="copy-title">${copy.shortTitle}</h3>
+                    <div class="copy-tagline">${copy.tagline}</div>
+                    <ul class="copy-list">${copy.points.map(p => `<li class="copy-item">${p}</li>`).join('')}</ul>
+                    <button class="copy-btn" onclick="copyToClipboard(${index})">复制文案</button>
+                `;
+                cards.appendChild(card);
+            });
+        }
+
+        // 生成短标题
+        function generateShortTitle(data, type) {
+            const templates = {
+                functional: [`${data.title.substring(0, 8)} 专业之选`, `精选${data.title.substring(0, 6)}品质保障`, `${data.title.substring(0, 10)}功能升级`],
+                emotional: [`遇见${data.title.substring(0, 6)}美好时光`, `${data.title.substring(0, 8)}让生活更精彩`, `爱上${data.title.substring(0, 6)}每一天`],
+                urgent: [`${data.title.substring(0, 6)}限时抢购`, `爆款${data.title.substring(0, 6)}热卖中`, `${data.title.substring(0, 8)}抢完即止`]
+            };
+            return templates[type][Math.floor(Math.random() * templates[type].length)];
+        }
+
+        // 生成推广语
+        function generateTagline(data, type) {
+            const templates = {
+                functional: [`专业品质，${data.sellpoint}，值得信赖`, `匠心打造，${data.sellpoint}，体验升级`, `科技赋能，${data.sellpoint}，品质之选`],
+                emotional: [`生活需要仪式感，${data.title}陪你度过每一天`, `遇见美好，${data.sellpoint}，让生活更有温度`, `品质生活从${data.title}开始，${data.sellpoint}`],
+                urgent: [`${data.tags.length > 0 ? data.tags[0] : '限时特惠'}！${data.currentPrice}元抢${data.title}`, `手慢无！${data.title}${data.sellpoint}，限时特价${data.currentPrice}元`, `最后一波！${data.title}超值特惠，错过再等一年`]
+            };
+            return templates[type][Math.floor(Math.random() * templates[type].length)];
+        }
+
+        // 生成卖点列表
+        function generatePoints(data, type) {
+            const basePoints = [`${data.sellpoint}，性能卓越`, '精选材质，品质保证', '匠心工艺，细节入微', '舒适体验，值得拥有', '时尚设计，彰显个性'];
+            const typePoints = {
+                functional: [`核心技术升级，${data.sellpoint}`, '科学设计，提升使用体验', '经久耐用，性价比超高', '多场景适用，实用性强', '专业认证，品质无忧'],
+                emotional: ['点亮生活，每一天都值得期待', '细节之处见真情，品质生活从这里开始', '为美好生活添彩，让每一天都充满惊喜', '用心呵护，给你最好的体验', '品质之选，让生活更有格调'],
+                urgent: [`${data.tags.length > 0 ? data.tags[0] : '限时优惠'}，错过再等！`, '库存有限，手慢无！', '今日下单立享优惠，错过不再有', '爆款返场，抢购热潮来袭', '限时特惠，抢到就是赚到']
+            };
+            const points = [...basePoints, ...typePoints[type]];
+            const shuffled = points.sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, Math.min(4, shuffled.length));
+        }
+
+        // 复制到剪贴板
+        function copyToClipboard(index) {
+            const data = getCurrentProductData();
+            const copies = [
+                { shortTitle: generateShortTitle(data, 'functional'), tagline: generateTagline(data, 'functional'), points: generatePoints(data, 'functional') },
+                { shortTitle: generateShortTitle(data, 'emotional'), tagline: generateTagline(data, 'emotional'), points: generatePoints(data, 'emotional') },
+                { shortTitle: generateShortTitle(data, 'urgent'), tagline: generateTagline(data, 'urgent'), points: generatePoints(data, 'urgent') }
+            ];
+            const copy = copies[index];
+            const text = `${copy.shortTitle}\n\n${copy.tagline}\n\n${copy.points.join('\n')}`;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelectorAll('.copy-btn')[index];
+                btn.innerHTML = '✓ 已复制';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '复制文案';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // 获取当前商品数据
+        function getCurrentProductData() {
+            const expandedProduct = products.find(p => p.expanded);
+            if (!expandedProduct) return { title: '[请填写标题]', sellpoint: '[请填写卖点]', currentPrice: '[请填写价格]', tags: [] };
+
+            return {
+                title: document.getElementById(`title-${expandedProduct.id}`).value || '[请填写标题]',
+                sellpoint: document.getElementById(`sellpoint-${expandedProduct.id}`).value || '[请填写卖点]',
+                currentPrice: document.getElementById(`price-${expandedProduct.id}`).value || '[请填写价格]',
+                tags: expandedProduct.tags
+            };
+        }
+
+        // 保存到历史
+        function saveToHistory(data, tone) {
+            const history = Storage.get('history') || [];
+            const imagesData = generatedCanvases.map(c => c.toDataURL('image/png'));
+            
+            const record = {
+                id: Date.now(),
+                timestamp: new Date().toISOString(),
+                product: data,
+                tone: tone,
+                images: imagesData,
+                copies: [
+                    { type: '功能导向', shortTitle: generateShortTitle(data, 'functional'), tagline: generateTagline(data, 'functional'), points: generatePoints(data, 'functional') },
+                    { type: '情感场景', shortTitle: generateShortTitle(data, 'emotional'), tagline: generateTagline(data, 'emotional'), points: generatePoints(data, 'emotional') },
+                    { type: '紧迫促销', shortTitle: generateShortTitle(data, 'urgent'), tagline: generateTagline(data, 'urgent'), points: generatePoints(data, 'urgent') }
+                ]
+            };
+
+            history.unshift(record);
+            if (history.length > 50) history.pop();
+            Storage.set('history', history);
+        }
+
+        // 加载模板管理页面
+        function loadTemplatesPage() {
+            // 切换Tab
+            document.getElementById('template-tab-images').addEventListener('click', () => switchTemplateTab('images'));
+            document.getElementById('template-tab-copies').addEventListener('click', () => switchTemplateTab('copies'));
+
+            // 主图模板
+            loadImageTemplates();
+            document.getElementById('add-image-template-btn').addEventListener('click', showAddTemplateModal);
+
+            // 文案模板
+            loadSentenceTemplates();
+            document.getElementById('add-sentence-btn').addEventListener('click', showAddSentenceModal);
+            document.getElementById('reset-sentences-btn').addEventListener('click', resetSentences);
+        }
+
+        // 切换模板Tab
+        function switchTemplateTab(tab) {
+            document.getElementById('template-tab-images').classList.toggle('active', tab === 'images');
+            document.getElementById('template-tab-copies').classList.toggle('active', tab === 'copies');
+            document.getElementById('template-images').style.display = tab === 'images' ? 'block' : 'none';
+            document.getElementById('template-copies').style.display = tab === 'copies' ? 'block' : 'none';
+        }
+
+        // 加载主图模板
+        function loadImageTemplates() {
+            let templates = Storage.get('image_templates');
+            if (!templates) {
+                templates = [
+                    { id: 1, name: '促销风', type: 'promotion', preset: true },
+                    { id: 2, name: '清新极简风', type: 'minimal', preset: true },
+                    { id: 3, name: '大牌高档风', type: 'luxury', preset: true }
+                ];
+                Storage.set('image_templates', templates);
+            }
+
+            const grid = document.getElementById('image-templates-grid');
+            grid.innerHTML = '';
+
+            templates.forEach(template => {
+                const card = document.createElement('div');
+                card.className = 'template-card';
+                card.innerHTML = `
+                    <div class="template-preview" id="template-preview-${template.id}"></div>
+                    <div class="template-name">${template.name}</div>
+                    <div class="template-actions">
+                        <button class="template-action-btn primary" onclick="useTemplate(${template.id})">使用此模板</button>
+                        ${template.preset ? '' : '<button class="template-action-btn delete" onclick="deleteTemplate(' + template.id + ')">删除</button>'}
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                // 绘制预览图
+                drawTemplatePreview(template.id, template.type);
+            });
+        }
+
+        // 绘制模板预览
+        function drawTemplatePreview(id, type) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 280;
+            canvas.height = 160;
+            const ctx = canvas.getContext('2d');
+
+            switch(type) {
+                case 'promotion':
+                    ctx.fillStyle = '#fff5f5';
+                    ctx.fillRect(0, 0, 280, 160);
+                    ctx.fillStyle = '#ff3b30';
+                    roundRect(ctx, 20, 120, 80, 25, 12);
+                    ctx.fill();
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 14px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('限时特惠', 60, 138);
+                    break;
+                case 'minimal':
+                    ctx.fillStyle = '#f5f5f7';
+                    ctx.fillRect(0, 0, 280, 160);
+                    ctx.fillStyle = '#1d1d1f';
+                    ctx.font = 'bold 16px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('极简设计', 140, 85);
+                    break;
+                case 'luxury':
+                    const gradient = ctx.createLinearGradient(0, 0, 280, 160);
+                    gradient.addColorStop(0, '#1d1d1f');
+                    gradient.addColorStop(1, '#48484f');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(0, 0, 280, 160);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = 'bold 16px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('高端品质', 140, 85);
+                    break;
+            }
+
+            document.getElementById(`template-preview-${id}`).appendChild(canvas);
+        }
+
+        // 使用模板
+        function useTemplate(id) {
+            Storage.set('default_template', id);
+            alert('已设置为默认模板');
+        }
+
+        // 删除模板
+        function deleteTemplate(id) {
+            let templates = Storage.get('image_templates');
+            templates = templates.filter(t => t.id !== id);
+            Storage.set('image_templates', templates);
+            loadImageTemplates();
+        }
+
+        // 显示添加模板弹窗
+        function showAddTemplateModal() {
+            const modal = document.getElementById('modal');
+            document.getElementById('modal-title').textContent = '新建主图模板';
+            document.getElementById('modal-body').innerHTML = `
+                <div style="margin-bottom: 16px;">
+                    <label class="form-label">模板名称</label>
+                    <input type="text" class="form-input" id="new-template-name" placeholder="例如：简约风格">
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label class="form-label">背景类型</label>
+                    <select class="setting-select" id="new-template-bg">
+                        <option value="gradient">渐变</option>
+                        <option value="blur">模糊</option>
+                        <option value="solid">纯色</option>
+                    </select>
+                </div>
+                <div style="margin-bottom: 16px;">
+                    <label class="form-label">布局样式</label>
+                    <select class="setting-select" id="new-template-layout">
+                        <option value="left-right">左图右文</option>
+                        <option value="top-bottom">上图下文</option>
+                        <option value="circle">圆形聚焦</option>
+                    </select>
+                </div>
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="modal-btn" onclick="closeModal()">取消</button>
+                <button class="modal-btn primary" onclick="addNewTemplate()">保存</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        // 添加新模板
+        function addNewTemplate() {
+            const name = document.getElementById('new-template-name').value;
+            const bg = document.getElementById('new-template-bg').value;
+            const layout = document.getElementById('new-template-layout').value;
+
+            if (!name) {
+                alert('请输入模板名称');
+                return;
+            }
+
+            let templates = Storage.get('image_templates');
+            templates.push({
+                id: Date.now(),
+                name,
+                type: bg,
+                layout,
+                preset: false
+            });
+            Storage.set('image_templates', templates);
+            closeModal();
+            loadImageTemplates();
+        }
+
+        // 加载文案模板
+        function loadSentenceTemplates() {
+            let sentences = Storage.get('sentence_templates');
+            if (!sentences) {
+                sentences = [
+                    { id: 1, text: '限时特惠！{title}仅需{price}元', preset: true },
+                    { id: 2, text: '告别烦恼，拥抱{sellpoint}', preset: true },
+                    { id: 3, text: '{title}，{sellpoint}，值得拥有', preset: true },
+                    { id: 4, text: '品质之选，{title}为您而生', preset: true },
+                    { id: 5, text: '爆款返场，{title}热卖中', preset: true }
+                ];
+                Storage.set('sentence_templates', sentences);
+            }
+
+            const list = document.getElementById('sentence-list');
+            list.innerHTML = '';
+
+            sentences.forEach(sentence => {
+                const item = document.createElement('div');
+                item.className = 'sentence-item';
+                item.innerHTML = `
+                    <span class="sentence-text">${sentence.text}</span>
+                    <div class="sentence-actions">
+                        ${sentence.preset ? '' : '<button class="sentence-action-btn" onclick="editSentence(' + sentence.id + ')">&#9998;</button>'}
+                        ${sentence.preset ? '' : '<button class="sentence-action-btn" onclick="deleteSentence(' + sentence.id + ')">&#128465;</button>'}
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // 添加文案句式弹窗
+        function showAddSentenceModal() {
+            const modal = document.getElementById('modal');
+            document.getElementById('modal-title').textContent = '添加文案句式';
+            document.getElementById('modal-body').innerHTML = `
+                <textarea class="modal-textarea" id="new-sentence-text" placeholder='支持占位符：{title} - 商品标题，{sellpoint} - 卖点，{price} - 价格'></textarea>
+                <p style="font-size: 12px; color: var(--gray-400); margin-top: 8px;">可用占位符：{title}、{sellpoint}、{price}</p>
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="modal-btn" onclick="closeModal()">取消</button>
+                <button class="modal-btn primary" onclick="addNewSentence()">保存</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        // 添加新句式
+        function addNewSentence() {
+            const text = document.getElementById('new-sentence-text').value;
+            if (!text) {
+                alert('请输入文案句式');
+                return;
+            }
+
+            let sentences = Storage.get('sentence_templates');
+            sentences.push({
+                id: Date.now(),
+                text,
+                preset: false
+            });
+            Storage.set('sentence_templates', sentences);
+            closeModal();
+            loadSentenceTemplates();
+        }
+
+        // 编辑句式
+        function editSentence(id) {
+            const sentences = Storage.get('sentence_templates');
+            const sentence = sentences.find(s => s.id === id);
+            if (!sentence) return;
+
+            const modal = document.getElementById('modal');
+            document.getElementById('modal-title').textContent = '编辑文案句式';
+            document.getElementById('modal-body').innerHTML = `
+                <textarea class="modal-textarea" id="edit-sentence-text">${sentence.text}</textarea>
+            `;
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="modal-btn" onclick="closeModal()">取消</button>
+                <button class="modal-btn primary" onclick="saveEditedSentence(${id})">保存</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        // 保存编辑
+        function saveEditedSentence(id) {
+            const text = document.getElementById('edit-sentence-text').value;
+            if (!text) {
+                alert('请输入文案句式');
+                return;
+            }
+
+            let sentences = Storage.get('sentence_templates');
+            sentences = sentences.map(s => s.id === id ? { ...s, text } : s);
+            Storage.set('sentence_templates', sentences);
+            closeModal();
+            loadSentenceTemplates();
+        }
+
+        // 删除句式
+        function deleteSentence(id) {
+            let sentences = Storage.get('sentence_templates');
+            sentences = sentences.filter(s => s.id !== id);
+            Storage.set('sentence_templates', sentences);
+            loadSentenceTemplates();
+        }
+
+        // 重置文案模板
+        function resetSentences() {
+            if (!confirm('确定要重置为默认模板吗？')) return;
+            const defaultSentences = [
+                { id: 1, text: '限时特惠！{title}仅需{price}元', preset: true },
+                { id: 2, text: '告别烦恼，拥抱{sellpoint}', preset: true },
+                { id: 3, text: '{title}，{sellpoint}，值得拥有', preset: true },
+                { id: 4, text: '品质之选，{title}为您而生', preset: true },
+                { id: 5, text: '爆款返场，{title}热卖中', preset: true }
+            ];
+            Storage.set('sentence_templates', defaultSentences);
+            loadSentenceTemplates();
+        }
+
+        // 加载历史草稿页面
+        function loadHistoryPage() {
+            loadHistory();
+            document.getElementById('clear-all-btn').addEventListener('click', showClearAllConfirm);
+            document.getElementById('go-generate-btn').addEventListener('click', () => {
+                window.location.hash = '/generator';
+            });
+        }
+
+        // 加载历史记录
+        function loadHistory() {
+            const history = Storage.get('history') || [];
+            const grid = document.getElementById('history-grid');
+
+            if (history.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-title">暂无草稿</div>
+                        <div class="empty-desc">去生成第一个吧</div>
+                        <button class="empty-btn" id="go-generate-btn">立即生成</button>
+                    </div>
+                `;
+                document.getElementById('go-generate-btn').addEventListener('click', () => {
+                    window.location.hash = '/generator';
+                });
+                return;
+            }
+
+            grid.innerHTML = history.map(item => `
+                <div class="history-card" data-id="${item.id}">
+                    <div class="history-thumb" onclick="showHistoryDetail(${item.id})">
+                        ${item.images && item.images.length > 0 ? `<img src="${item.images[0]}" />` : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#98989f;">暂无图片</div>'}
+                    </div>
+                    <div class="history-info">
+                        <div class="history-title">${item.product.title}</div>
+                        <div class="history-meta">${formatTime(item.timestamp)}</div>
+                        <div class="history-stats">
+                            <div class="history-stat">主图 <span>${item.images ? item.images.length : 0}</span></div>
+                            <div class="history-stat">文案 <span>${item.copies ? item.copies.length : 0}</span></div>
+                        </div>
+                        <div class="history-actions">
+                            <button class="history-btn" onclick="showHistoryDetail(${item.id})">查看详情</button>
+                            <button class="history-btn delete" onclick="deleteHistory(${item.id})">删除</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 格式化时间
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+
+            if (diff < 60000) return '刚刚';
+            if (diff < 3600000) return `${Math.floor(diff / 60000)}分钟前`;
+            if (diff < 86400000) return `${Math.floor(diff / 3600000)}小时前`;
+            if (diff < 604800000) return `${Math.floor(diff / 86400000)}天前`;
+
+            return `${date.getMonth() + 1}/${date.getDate()}`;
+        }
+
+        // 显示历史详情
+        function showHistoryDetail(id) {
+            const history = Storage.get('history');
+            const item = history.find(h => h.id === id);
+            if (!item) return;
+
+            const modal = document.getElementById('history-detail-modal');
+            const body = document.getElementById('history-detail-body');
+
+            body.innerHTML = `
+                <h3 style="margin-bottom: 16px;">${item.product.title}</h3>
+                <div style="margin-bottom: 20px;">
+                    <h4 style="font-size: 14px; color: var(--gray-500); margin-bottom: 12px;">主图预览</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                        ${item.images.map((img, i) => `
+                            <div>
+                                <img src="${img}" style="width:100%;border-radius:8px;" />
+                                <button style="margin-top:8px;width:100%;padding:6px;border:1px solid var(--gray-200);border-radius:8px;font-size:12px;color:var(--gray-500);cursor:pointer;" onclick="downloadImageFromDetail('${img}', '${item.product.title}_${i + 1}')">下载</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 14px; color: var(--gray-500); margin-bottom: 12px;">文案草稿</h4>
+                    ${item.copies.map((copy, i) => `
+                        <div style="background: var(--gray-50); padding: 16px; border-radius: 12px; margin-bottom: 12px;">
+                            <span style="font-size: 12px; color: var(--gray-400);">${copy.type}</span>
+                            <h4 style="font-size: 16px; font-weight: 600; margin: 8px 0;">${copy.shortTitle}</h4>
+                            <p style="font-size: 14px; color: var(--gray-500); margin-bottom: 8px;">${copy.tagline}</p>
+                            <ul style="padding-left: 20px;">
+                                ${copy.points.map(p => `<li style="font-size: 13px; color: var(--gray-500); margin-bottom: 4px;">${p}</li>`).join('')}
+                            </ul>
+                            <button style="margin-top: 12px; padding: 6px 16px; border: 1px solid var(--gray-200); border-radius: 8px; font-size: 12px; color: var(--gray-500); cursor: pointer;" onclick="copyHistoryCopy(${i}, '${JSON.stringify(copy).replace(/'/g, "\\'")}')">复制文案</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            modal.classList.add('show');
+        }
+
+        // 下载图片
+        function downloadImageFromDetail(src, name) {
+            const link = document.createElement('a');
+            link.download = `${name}.png`;
+            link.href = src;
+            link.click();
+        }
+
+        // 复制历史文案
+        function copyHistoryCopy(index, copyStr) {
+            const copy = JSON.parse(copyStr);
+            const text = `${copy.shortTitle}\n\n${copy.tagline}\n\n${copy.points.join('\n')}`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('已复制');
+            });
+        }
+
+        // 关闭历史详情弹窗
+        function closeHistoryDetailModal() {
+            document.getElementById('history-detail-modal').classList.remove('show');
+        }
+
+        // 删除历史记录
+        function deleteHistory(id) {
+            if (!confirm('确定要删除这条记录吗？')) return;
+            let history = Storage.get('history');
+            history = history.filter(h => h.id !== id);
+            Storage.set('history', history);
+            loadHistory();
+        }
+
+        // 显示清空确认
+        function showClearAllConfirm() {
+            const modal = document.getElementById('modal');
+            document.getElementById('modal-title').textContent = '确认清空';
+            document.getElementById('modal-body').innerHTML = '<p>确定要清空所有历史记录吗？此操作不可撤销。</p>';
+            document.getElementById('modal-footer').innerHTML = `
+                <button class="modal-btn" onclick="closeModal()">取消</button>
+                <button class="modal-btn danger" onclick="clearAllHistory()">确认清空</button>
+            `;
+            modal.classList.add('show');
+        }
+
+        // 清空所有历史
+        function clearAllHistory() {
+            Storage.set('history', []);
+            closeModal();
+            loadHistory();
+        }
+
+        // 延迟函数
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+    </script>
+</body>
+</html>
